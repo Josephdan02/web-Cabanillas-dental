@@ -78,3 +78,95 @@ a {
   background: #2563eb47;
   border-radius: 9999px;
 }
+
+/* Hero: fotografía del paciente como fondo responsivo */
+.hero-man-photo {
+  object-position: 68% 30%;
+}
+.hero-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(247, 251, 255, 0.97) 0%,
+    rgba(247, 251, 255, 0.92) 34%,
+    rgba(247, 251, 255, 0.68) 55%,
+    rgba(247, 251, 255, 0.28) 72%,
+    rgba(247, 251, 255, 0) 86%
+  );
+}
+.hero-copy {
+  width: 100%;
+  max-width: 46rem;
+}
+.hero-logo {
+  width: 100%;
+  max-width: 40rem;
+}
+.hero-tooth-logo {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  width: 9rem;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 26px rgba(37, 99, 235, 0.7))
+    drop-shadow(0 34px 45px rgba(30, 64, 175, 0.26));
+}
+@media (min-width: 1024px) {
+  .hero-man-photo {
+    object-position: 70% 32%;
+  }
+  .hero-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(247, 251, 255, 0.97) 0%,
+      rgba(247, 251, 255, 0.93) 30%,
+      rgba(247, 251, 255, 0.72) 48%,
+      rgba(247, 251, 255, 0.3) 66%,
+      rgba(247, 251, 255, 0.08) 80%,
+      rgba(247, 251, 255, 0) 92%
+    );
+  }
+  .hero-logo {
+    max-width: 46rem;
+  }
+  .hero-tooth-logo {
+    width: 10.5rem;
+    right: 5%;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero-copy {
+    max-width: 40rem;
+  }
+  .hero-logo {
+    max-width: 38rem;
+  }
+}
+@media (min-width: 1280px) {
+  .hero-logo {
+    max-width: 50rem;
+  }
+  .hero-tooth-logo {
+    width: 12.5rem;
+  }
+}
+@media (max-width: 1023px) {
+  .hero-copy {
+    width: 70%;
+    max-width: none;
+  }
+  .hero-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(247, 251, 255, 0.98) 0%,
+      rgba(247, 251, 255, 0.94) 40%,
+      rgba(247, 251, 255, 0.62) 62%,
+      rgba(247, 251, 255, 0.18) 80%,
+      rgba(247, 251, 255, 0) 92%
+    );
+  }
+}
+@media (max-width: 380px) {
+  .hero-copy {
+    width: 74%;
+  }
+}

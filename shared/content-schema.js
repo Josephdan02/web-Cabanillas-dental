@@ -193,7 +193,23 @@ export function buildWhatsAppUrl(clinic, message) {
   return `https://api.whatsapp.com/send/?${query.toString()}&type=phone_number&app_absent=0`;
 }
 
+function mapCoordinate(value, fallback) {
+  if (value === undefined || value === null || value === "") return fallback;
+  const number = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(number) ? number : fallback;
+}
+
 export function buildMapEmbedUrl(clinic) {
+  const latitude = mapCoordinate(clinic?.mapLatitude);
+  const longitude = mapCoordinate(clinic?.mapLongitude);
+  if (
+    latitude !== undefined &&
+    longitude !== undefined &&
+    latitude >= -90 && latitude <= 90 &&
+    longitude >= -180 && longitude <= 180
+  ) {
+    return `https://www.google.com/maps?q=${latitude},${longitude}&z=17&output=embed`;
+  }
   const addressParts = asString(clinic?.address).split(",").map((part) => part.trim()).filter(Boolean);
   const normalizePart = (part) => part.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.\s]+$/g, "").toLowerCase();
   const existing = new Set(addressParts.map(normalizePart));
@@ -293,6 +309,8 @@ export function normalizeClinic(raw, fallback = {}) {
     phoneRaw: asString(source.phoneRaw) || asString(base.phoneRaw),
     whatsappNumber: (asString(source.whatsappNumber) || asString(base.whatsappNumber)).replace(/\D/g, ""),
     mapsUrl: isHttpsUrl(source.mapsUrl) ? source.mapsUrl.trim() : asString(base.mapsUrl),
+    mapLatitude: mapCoordinate(source.mapLatitude, mapCoordinate(base.mapLatitude)),
+    mapLongitude: mapCoordinate(source.mapLongitude, mapCoordinate(base.mapLongitude)),
     audience: asString(source.audience) || asString(base.audience),
     hours: normalizeHours(source.hours, base.hours),
     social: normalizeSocial(source.social, base.social),

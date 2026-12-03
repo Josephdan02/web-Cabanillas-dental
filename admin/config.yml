@@ -40,6 +40,16 @@ collections:
           - label: Enlace de Google Maps
             name: mapsUrl
             widget: string
+          - label: Latitud del mapa
+            name: mapLatitude
+            widget: number
+            value_type: float
+            required: false
+          - label: Longitud del mapa
+            name: mapLongitude
+            widget: number
+            value_type: float
+            required: false
           - label: Público atendido
             name: audience
             widget: string
