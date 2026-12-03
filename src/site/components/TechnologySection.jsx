@@ -62,18 +62,18 @@ function TechnologyImageCard({ item, reverse }) {
             {item.label}
           </div>
           <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-cyan-100/80">
                 {"Tecnología "}
                 {item.number}
               </p>
-              <p className="mt-1 text-2xl font-bold text-white">{item.title}</p>
+              <p className="mt-1 text-xl font-bold leading-snug text-white sm:text-2xl">{item.title}</p>
             </div>
             {images.length > 1 && (
             <button
               type="button"
               onClick={() => setActiveImage(nextImageIndex)}
-              className="hidden h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-white/25 bg-white/10 p-1 shadow-xl outline-none ring-cyan-200/70 transition hover:scale-105 hover:border-cyan-200/70 focus-visible:ring-4 sm:block"
+              className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-white/25 bg-white/10 p-1 shadow-xl outline-none ring-cyan-200/70 transition hover:scale-105 hover:border-cyan-200/70 focus-visible:ring-4 sm:h-24 sm:w-24"
               aria-label={`Ver otra imagen de ${item.title}`}
               title="Clic para cambiar imagen"
             >
@@ -86,20 +86,6 @@ function TechnologyImageCard({ item, reverse }) {
             </button>
             )}
           </div>
-          {images.length > 1 && (
-          <>
-          <div className="absolute right-5 top-5 rounded-full border border-white/15 bg-slate-950/45 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white/80 backdrop-blur-md sm:hidden">
-            1 / 2
-          </div>
-          <button
-            type="button"
-            onClick={() => setActiveImage(nextImageIndex)}
-            className="absolute bottom-5 right-5 rounded-full border border-white/20 bg-slate-950/55 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-lg backdrop-blur-md transition hover:border-cyan-200/70 hover:bg-cyan-300/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-200/70 sm:hidden"
-          >
-            Cambiar foto
-          </button>
-          </>
-          )}
         </div>
       </div>
     </motion.div>
