@@ -53,7 +53,7 @@ export default function ContactSection({ clinic }) {
           <div className="map-card">
             <iframe
               title={`Ubicación Dental Cabanillas en ${clinic.city}`}
-              src={`https://www.google.com/maps?q=${encodeURIComponent(clinic.address)}&output=embed`}
+              src={clinic.mapEmbedUrl || `https://www.google.com/maps?q=${encodeURIComponent(clinic.address)}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

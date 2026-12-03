@@ -3,7 +3,8 @@ import { motion } from "framer-motion";
 const clinicWordmark = "/assets/logo-text-crop-Bpts9NDU.webp";
 
 const toothLogo = "/assets/logo-tooth-crop-HmZWkA58.webp";
-const defaultHeroImage = "/assets/hero_reception_wide-DLcoYUy6.webp";
+const heroManVertical = "/assets/hombre_sonriente_inicio_fondo.webp";
+const heroManHorizontal = "/assets/hombre_sonriente_inicio_fondo_2.webp";
 
 /** Conserva los resaltados en color de la frase original del hero. */
 function HeroText({ text }) {
@@ -50,16 +51,14 @@ export default function HeroSection({ clinic }) {
     <section id="inicio" className="relative min-h-screen overflow-hidden bg-[#f7faff] text-slate-950">
       <div className="absolute inset-0">
         <picture className="absolute inset-0">
-          {clinic?.images?.heroReceptionClose && (
-            <source media="(max-width: 767px)" srcSet={clinic.images.heroReceptionClose} />
-          )}
+          <source media="(max-width: 1023px)" srcSet={heroManVertical} />
           <img
-            src={clinic?.images?.heroReceptionWide || clinic?.heroReceptionWide || defaultHeroImage}
-            alt={`Recepción de ${clinic?.name || "Dental Cabanillas"}`}
-            className="absolute right-0 top-0 h-full w-[58%] object-cover object-center opacity-35 mix-blend-multiply"
+            src={heroManHorizontal}
+            alt={`Paciente sonriendo en ${clinic?.name || "Dental Cabanillas"}`}
+            className="hero-man-photo absolute inset-0 h-full w-full object-cover"
           />
         </picture>
-        <div className="absolute inset-0 bg-[linear-gradient(110deg,#ffffff_0%,#f7fbff_38%,rgba(236,244,255,0.92)_62%,rgba(206,224,255,0.78)_100%)]" />
+        <div className="hero-shade absolute inset-0" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_42%,rgba(37,99,235,0.26),transparent_34%),radial-gradient(circle_at_9%_18%,rgba(147,197,253,0.32),transparent_26%)]" />
         <div className="absolute right-0 top-0 h-full w-[45%] bg-gradient-to-l from-blue-700/18 via-blue-400/8 to-transparent" />
       </div>
@@ -89,13 +88,13 @@ export default function HeroSection({ clinic }) {
             duration: 0.85,
             ease: "easeOut",
           }}
-          className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-[1.02fr_0.98fr]"
+          className="w-full"
         >
-          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <div className="hero-copy flex flex-col items-start text-left">
             <img
               src={clinic?.images?.logoText || clinic?.logoText || clinicWordmark}
               alt={`${clinic?.name || "Dental Cabanillas"} - Consigue tu sonrisa perfecta`}
-              className="w-[92vw] max-w-[760px] drop-shadow-[0_12px_28px_rgba(37,99,235,0.18)] sm:w-[700px] lg:w-[760px] xl:w-[820px]"
+              className="hero-logo drop-shadow-[0_12px_28px_rgba(37,99,235,0.18)]"
             />
             <p className="mt-7 max-w-[690px] font-manrope text-base font-extrabold leading-8 text-slate-900 md:text-lg lg:text-xl">
               {clinic?.content?.heroTitle ? (
@@ -111,7 +110,7 @@ export default function HeroSection({ clinic }) {
                 </>
               )}
             </p>
-            <div className="mt-8 flex w-full flex-col justify-center gap-4 sm:flex-row lg:justify-start">
+            <div className="mt-8 flex w-full flex-col justify-start gap-4 sm:flex-row">
               <a
                 href={clinic?.whatsapp || clinic?.whatsappUrl || "#contacto"}
                 target="_blank"
@@ -146,11 +145,11 @@ export default function HeroSection({ clinic }) {
                 Ver tratamientos<span>›</span>
               </a>
             </div>
-            <div className="mt-10 grid w-full max-w-[700px] grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mt-10 grid w-full max-w-[700px] grid-cols-1 gap-4 lg:grid-cols-3">
               {heroHighlights.map(([firstLine, secondLine, iconPath]) => (
                 <div
                   key={`${firstLine}-${secondLine}`}
-                  className="flex items-center justify-center gap-3 rounded-3xl bg-white/55 px-4 py-3 text-left shadow-sm shadow-blue-950/5 backdrop-blur-sm lg:justify-start"
+                  className="flex items-center justify-start gap-3 rounded-3xl bg-white/55 px-4 py-3 text-left shadow-sm shadow-blue-950/5 backdrop-blur-sm"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-200/70 bg-white text-blue-700 shadow-sm">
                     <svg
@@ -174,41 +173,14 @@ export default function HeroSection({ clinic }) {
               ))}
             </div>
           </div>
-          <div className="hidden items-center justify-center lg:flex">
-            <motion.div
-              initial={{
-                opacity: 0,
-                scale: 0.92,
-                x: 35,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                x: 0,
-              }}
-              transition={{
-                duration: 0.9,
-                ease: "easeOut",
-                delay: 0.1,
-              }}
-              className="relative flex min-h-[620px] w-full items-center justify-center"
-            >
-              <div className="absolute inset-x-10 bottom-14 h-24 rounded-[50%] bg-blue-700/18 blur-2xl" />
-              <div className="absolute h-[610px] w-[610px] rounded-full border border-blue-600/10" />
-              <div className="absolute h-[470px] w-[470px] rounded-full bg-white/40 blur-3xl" />
-              <img
-                src={clinic?.images?.logoTooth || clinic?.logoTooth || toothLogo}
-                alt={`Ícono ${clinic?.name || "Dental Cabanillas"}`}
-                className="relative z-10 w-[540px] max-w-full object-contain xl:w-[625px]"
-                style={{
-                  filter:
-                    "drop-shadow(0 0 12px rgba(255,255,255,0.95)) drop-shadow(0 0 26px rgba(37,99,235,0.7)) drop-shadow(0 34px 45px rgba(30,64,175,0.26))",
-                }}
-              />
-            </motion.div>
-          </div>
         </motion.div>
       </div>
+      <img
+        src={clinic?.images?.logoTooth || clinic?.logoTooth || toothLogo}
+        alt=""
+        aria-hidden="true"
+        className="hero-tooth-logo hidden lg:block"
+      />
     </section>
   );
 }

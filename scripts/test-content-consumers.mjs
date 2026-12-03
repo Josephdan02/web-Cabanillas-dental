@@ -197,9 +197,9 @@ async function testSiteProvider() {
       seo.buildReadableSpec("Día inventado", "8:30 a. m. – 1:00 p. m.") === null
   );
   check(
-    "dirección de mapa no duplica ciudad ni país",
-    decodeURIComponent(normalizedClinic.mapEmbedUrl).includes("Jr. Aguilar 339, Huánuco, Perú") &&
-      !decodeURIComponent(normalizedClinic.mapEmbedUrl).includes("Perú, Huánuco")
+    "mapa incrustado se centra en las coordenadas de la clínica con zoom de calles",
+    normalizedClinic.mapEmbedUrl ===
+      "https://www.google.com/maps?q=-9.9307518,-76.244649&z=17&output=embed"
   );
   check(
     "beneficios y sus imágenes proceden del JSON de clínica",
@@ -362,8 +362,8 @@ async function testSiteProvider() {
     readFile(resolve(ROOT, "src/site/components/ContactSection.jsx"), "utf8")
   ]);
   check(
-    "imágenes heroReceptionClose, aboutRoom y mapImage tienen consumidores",
-    imageConsumers[0].includes("heroReceptionClose") && imageConsumers[1].includes("images.aboutRoom") &&
+    "imágenes del hero, aboutRoom y mapImage tienen consumidores",
+    imageConsumers[0].includes("hombre_sonriente_inicio_fondo") && imageConsumers[1].includes("images.aboutRoom") &&
       imageConsumers[2].includes("images.mapImage")
   );
   const invalidJsonValues = [null, false, 0].every((value) => {

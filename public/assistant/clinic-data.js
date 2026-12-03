@@ -17,6 +17,8 @@ export const clinic = {
   phoneRaw: "+51988129696",
   whatsappNumber: "51988129696",
   mapsUrl: "https://maps.app.goo.gl/nDwvGHE5unogBmuo7",
+  mapLatitude: -9.9307518,
+  mapLongitude: -76.244649,
   hours: {
     days: "Lunes a sábado",
     morning: "8:30 a. m. – 1:00 p. m.",

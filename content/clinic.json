@@ -7,6 +7,8 @@
   "phoneRaw": "+51988129696",
   "whatsappNumber": "51988129696",
   "mapsUrl": "https://maps.app.goo.gl/nDwvGHE5unogBmuo7",
+  "mapLatitude": -9.9307518,
+  "mapLongitude": -76.244649,
   "audience": "niños, jóvenes y adultos",
   "hours": {
     "days": "Lunes a sábado",
@@ -52,7 +54,7 @@
       {
         "title": "Ambientes cómodos",
         "description": "Espacios diseñados para transmitir tranquilidad, limpieza y confianza desde la llegada.",
-        "image": "/assets/benefit_ambientes-7Oqi4O_B.webp"
+        "image": "/assets/WhatsApp-Image-2026-12-03-at-9.30.01-AM.webp"
       },
       {
         "title": "Para toda la familia",
